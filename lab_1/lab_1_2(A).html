@@ -1,0 +1,52 @@
+<!-- 2. Write an HTML snippet with CSS for following effects: (A)
+a. Link after visited red color before visited orange color
+b. Add special style(change color,font size etc) to first line of paragraph
+c. Add special style (change color,font size etc) to first letter of paragraph
+d. Change background color to yellow when user select particular text
+e. Add special style to an element when user mouse over it. -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <style>
+        a:link {
+            color: orange;
+        }
+
+        a:visited {
+            color: red;
+        }
+
+        p::first-line {
+            color: blue;
+            font-size: 20px;
+        }
+
+        p::first-letter {
+            color: green;
+            font-size: 30px;
+        }
+
+        ::selection {
+            background-color: yellow;
+        }
+
+        .hover-effect:hover {
+            color: purple;
+            font-size: 18px;
+        }
+    </style>
+
+    <a href="https://darshanums.in/Login.aspx" target="_blank">Darshan Uni</a>
+    <p class="hover-effect">Lorem ipsum dolor sit amet consectetur adipisicing elit. Magnam alias laboriosam nesciunt
+        repellat quae eius odio iusto, vel nam, fugit mollitia totam sunt.</p>
+</body>
+
+</html>

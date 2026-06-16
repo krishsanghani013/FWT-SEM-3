@@ -1,0 +1,84 @@
+<!-- 1. Write HTML, CSS3 code for following animation effects (A)
+a) changing background color of div from red to yellow.
+b) moving div from Left to right, right to bottom, bottom to left and left to top.
+put delay of 2s in animation.
+c) Change animation-iteration count property of program 2 to run infinite times
+d) Change animation direction property to run it in reverse order.
+e) Change value of animation-timing-function property to change the speed of animation -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <style>
+        .animate {
+            width: 100px;
+            height: 100px;
+            background-color: red;
+            /* position: absolute; */
+            animation: changeColor 8s infinite;
+        }
+
+        @keyframes changeColor {
+            0% {
+                background-color: red;
+            }
+
+            50% {
+                background-color: yellow;
+            }
+
+            100% {
+                background-color: red;
+            }
+        }
+
+        .animate-2 {
+            width: 100px;
+            height: 100px;
+            background-color: blue;
+            position: absolute;
+            animation: moveDiv 8s infinite reverse;
+        }
+
+        @keyframes moveDiv {
+            0% {
+                top: 50px;
+                left: 50;
+            }
+
+            25% {
+                top: 0;
+                left: 200px;
+            }
+
+            50% {
+                top: 200px;
+                left: 200px;
+            }
+
+            75% {
+                top: 200px;
+                left: 0;
+            }
+
+            100% {
+                top: 0;
+                left: 0;
+            }
+        }
+    </style>
+
+    <div class="animate"></div>
+    <br><br>
+    <div class="animate-2"></div>
+
+</body>
+
+</html>

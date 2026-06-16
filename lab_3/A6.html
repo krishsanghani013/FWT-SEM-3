@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>ARMSTRONG NUMBER</h1>
+    <script>
+        let num = parseInt(prompt("Enter a number:"));
+        let sum = 0;
+        let temp = num;
+        let len = num.toString().length;
+
+        while (temp > 0) {
+            let digit = temp % 10;
+            sum += Math.pow(digit, len);
+            temp = Math.floor(temp / 10);
+        }
+
+        if (sum === num) {
+            alert(num + " is an Armstrong number.");
+        } else {
+            alert(num + " is not an Armstrong number.");
+        }
+    </script>
+</body>
+
+</html>

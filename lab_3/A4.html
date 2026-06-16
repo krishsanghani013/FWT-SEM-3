@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>FIBONACCI SEQUENCE WITH document.write</h1>
+    <script>
+        var n = parseInt(prompt("Enter the number of Fibonacci numbers to generate:"));
+        var a = 0, b = 1, c;
+
+        document.write("<h2>First " + n + " Fibonacci Numbers:</h2>");
+
+        for (var i = 0; i < n; i++) {
+            document.write(a + " ");
+            c = a + b;
+            a = b;
+            b = c;
+        }
+
+    </script>
+</body>
+
+</html>

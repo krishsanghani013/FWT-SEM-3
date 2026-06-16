@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>PALINDROME NUMBER</h1>
+    <script>
+        let num = parseInt(prompt("Enter a number:"));
+        let org = num;
+        let rev = 0;
+
+        while (num > 0) {
+            let digit = num % 10;
+            rev = (rev * 10) + digit;
+            num = Math.floor(num / 10);
+        }
+
+        if (org === rev) {
+            alert(org + " is a palindrome number.");
+        } else {
+            alert(org + " is not a palindrome number.");
+        }   
+    </script>
+</body>
+
+</html>

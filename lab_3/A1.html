@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        num1 = parseFloat(prompt("Enter first number:"));
+        num2 = parseFloat(prompt("Enter second number:"));
+
+        if (num1 > num2) {
+            let a = prompt("Enter the operation you want to perform: +, -, *, /");
+
+            switch (a) {
+                case "+":
+                    alert(num1 + num2);
+                    break;
+                case "-":
+                    alert(num1 - num2);
+                    break;
+                case "*":
+                    alert(num1 * num2);
+                    break;
+                case "/":
+                    alert(num1 / num2);
+                    break;
+                default:
+                    alert("Invalid operation");
+            }
+        }
+
+    </script>
+</body>
+
+</html>
