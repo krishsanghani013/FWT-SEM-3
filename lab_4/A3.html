@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // 1 2 3 4 5
+        // 1 2 3 4
+        // 1 2 3
+        // 1 2
+        // 1
+        let row = parseInt(prompt("Enter the number of rows: "));
+
+        for (i = 1; i <= row; i++) {
+            for (j = 1; j <= (row - i + 1); j++) {
+                document.write(j + " ");
+            }
+            document.write("<br>");
+        }
+        document.write("<br>");
+        document.write("<br>");
+        document.write("<br>");
+        //     1
+        //     01
+        //     101
+        //     0101
+        //     10101 
+
+        for (i = 1; i <= row; i++) {
+            for (j = 1; j <= i; j++) {
+                if ((i + j) % 2 == 0) {
+                    document.write("1");
+                } else {
+                    document.write("0");
+                }
+            }
+            document.write("<br>");
+        }
+
+        document.write("<br>");
+        document.write("<br>");
+        document.write("<br>");
+
+        // pascal triangle with array proper triangular shape and spacing(basic and stating level)
+        
+    </script>
+</body>
+
+</html>

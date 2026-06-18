@@ -1,0 +1,26 @@
+<!-- 7. Write an HTML ƒile with JavaScript that ƒnds position of ƒrst occurrence of vowel “a”, last occurrence of vowel “a” in a given word and returns the string between them. For example, ajanta- then script would return ƒrst occurrence of “a”-that is position 1 and last
+occurrence-6 and string between them is “jant”. (B) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let word = prompt("Enter a word: ");
+        let fi = word.indexOf('a');
+        let li = word.lastIndexOf('a');
+
+        if (fi !== -1 && li !== -1 && fi < li) {
+            let substring = word.substring(fi + 1, li);
+            document.write("First occurrence of 'a': " + fi + "<br>");
+            document.write("Last occurrence of 'a': " + li + "<br>");
+            document.write("String between them: " + substring);
+        } else {
+            document.write("The letter 'a' does not occur in the word or occurs only once.");
+        }
+    </script>
+</body>
+</html>
