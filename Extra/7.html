@@ -1,0 +1,36 @@
+<!-- 7. Create a Live Digital Clock using Date and setInterval().(Easy basic way) (B) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // function clock() {
+        //     document.open();
+        //     document.write(new Date().toLocaleTimeString('en-GB'));
+        //     document.close();
+        // }
+
+        // clock();
+        // setInterval(clock, 1000);
+
+
+        function setClock() {
+            let date = new Date();
+            let hour = date.getHours();
+            let min = date.getMinutes();
+            let sec = date.getSeconds();
+            
+            console.log(hour,min,sec);
+        }
+        setInterval(setClock, 1000);
+
+    </script>
+</body>
+
+</html>

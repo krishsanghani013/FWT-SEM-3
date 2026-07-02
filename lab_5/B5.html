@@ -1,0 +1,33 @@
+<!-- Write a JavaScript that uses a loop that searches a word in sent held in an array, returning the index of the word. (B) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let sent = ["This", "is", "a", "sample", "sent"];
+        let ws = prompt("Enter the word to search:");
+
+        let index = -1;
+
+        for (let i = 0; i < sent.length; i++) {
+            if (sent[i] === ws) {
+                index = i;
+                break;
+            }
+        }
+
+        if (index !== -1) {
+            document.write("The word '" + ws + "' is found at index: " + index);
+        } else {
+            document.write("The word '" + ws + "' is not found in the sent.");
+        }
+    </script>
+</body>
+
+</html>

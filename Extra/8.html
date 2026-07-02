@@ -1,0 +1,33 @@
+<!-- 8. Build a Countdown Timer for the Next New Year. (B) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function countdownToNewYear() {
+            let now = new Date();
+            let cY = now.getFullYear();
+            let nY = cY + 1;
+            let nYD = new Date(`January 1, ${nY} 00:00:00`);
+            let tD = nYD - now;
+
+
+            let days = Math.floor(tD / (1000 * 60 * 60 * 24));
+            let hours = Math.floor((tD / (1000 * 60 * 60)) % 24);
+            let minutes = Math.floor((tD / (1000 * 60)) % 60);
+            let seconds = Math.floor((tD / 1000) % 60);
+
+            console.log(`Countdown to New Year: ${days} days, ${hours} hours, ${minutes} minutes, ${seconds} seconds`);
+        }
+
+        setInterval(countdownToNewYear, 1000);
+    </script>
+</body>
+
+</html>

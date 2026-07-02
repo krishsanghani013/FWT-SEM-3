@@ -1,0 +1,25 @@
+<!-- Write a program which asks distance to a building and angle to top of the building and -->
+<!-- calculate the height of the building (B) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let distance = parseFloat(prompt("Enter the distance meters):"));
+        let angle = parseFloat(prompt("Enter the angle:"));
+
+        let angleInRadians = angle * (Math.PI / 180);
+
+        let height = distance * Math.tan(angleInRadians);
+
+        document.write("Height of the building:", height.toFixed(1));
+    </script>
+</body>
+
+</html>

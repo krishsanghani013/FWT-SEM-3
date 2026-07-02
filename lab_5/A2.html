@@ -1,0 +1,30 @@
+<!-- WAP to read an array from the user and sort them in ascending order. -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        n = prompt("Enter the n of the array:");
+        arr = new Array(n);
+
+        for (i = 0; i < n; i++) {
+            arr[i] = prompt("Enter element " + (i + 1));
+        }
+
+        // document.write("Sorted array in ascending order is: " + arr.sort());
+        for (let i = 0; i < arr.length; i++) {
+            temp = arr[i]
+            arr[i] = arr[j]
+            arr[j] = temp
+        }
+        document.write("asending:" + arr)
+    </script>
+</body>
+
+</html>

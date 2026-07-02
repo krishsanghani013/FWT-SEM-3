@@ -1,0 +1,22 @@
+<!-- 4. Display the Current Date, Time, Day, Month, and Year using the Date object. (A) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let cD = new Date();
+        console.log("Current Date:", cD);
+        console.log("Current Time:", cD.toLocaleTimeString());
+        console.log("Day:", cD.getDay());
+        console.log("Month:", cD.getMonth() + 1);
+        console.log("Year:", cD.getFullYear());
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,32 @@
+<!-- 5. Calculate a person's Age from their Date of Birth. (Dynamic using DOM) (B) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function calculateAge(dob) {
+            let birthDate = new Date(dob);
+            let today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            let monthDifference = today.getMonth() - birthDate.getMonth();
+
+            if (monthDifference < 0 || (monthDifference === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+
+            return age;
+        }
+
+        let dateOfBirth = prompt("Enter your date of birth (YYYY-MM-DD):");
+        let age = calculateAge(dateOfBirth);
+        document.write("Your Age is: " + age);
+    </script>
+</body>
+
+</html>

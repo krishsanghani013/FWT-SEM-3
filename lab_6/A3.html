@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students</title>
+</head>
+
+<body>
+
+    <script>
+        var students = [
+            {
+                name: "Krish",
+                age: 18,
+                image: ".././docs/Krish.jpeg"
+            },
+            // {
+            //     name: "Kenil",
+            //     age: 19,
+            //     image: "./docs/kenil.jpg"
+            // },
+            {
+                name: "Bhavy",
+                age: 19,
+                image: ".././docs/Bhavy.jpeg"
+            }
+        ];
+
+        document.write("<h1>List of Students</h1>");
+        document.write("<ul>");
+
+        for (var i = 0; i < students.length; i++) {
+            document.write(`
+            <li>
+                <strong>Name:</strong> ${students[i].name}<br>
+                <strong>Age:</strong> ${students[i].age}<br>
+                <img src="${students[i].image}" alt="${students[i].name}" width="100">
+            </li><br>
+        `);
+        }
+
+        document.write("</ul>");
+    </script>
+
+</body>
+
+</html>

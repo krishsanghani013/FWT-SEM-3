@@ -1,0 +1,55 @@
+<!-- 1. WAP to display Faculties stored in array. using Template Literals(A) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // var fac = ["Dr. Gopi Sanghani", "Dr. Nilesh Gambhava", "Dr. Pradyumansinh Jadeja"];
+        var fac = [
+            { name: "Dr. Gopi Sanghani", image: "https://du-website.s3.ap-south-1.amazonaws.com/U01/Faculty-Photo/5---29-04-2023-11-00-29.jpg" },
+            { name: "Dr. Nilesh Gambhava", image: "https://du-website.s3.ap-south-1.amazonaws.com/U01/Faculty-Photo/3---28-04-2023-02-02-42.jpg" },
+            { name: "Dr. Pradyumansinh Jadeja", image: "https://du-website.s3.ap-south-1.amazonaws.com/U01/Faculty-Photo/6---28-04-2023-02-06-07.jpg" }
+        ];
+
+        document.write("<h1>List of Faculties:</h1>");
+
+        document.write("<ul>");
+
+        for (var i = 0; i < fac.length; i++) {
+            document.write(`<div style='margin-bottom: 20px;'>
+                <img src='
+                ${fac[i].image}
+                ' alt='
+                ${fac[i].name}
+                ' style='width:100px;height:100px;'><br>
+                <strong>
+                ${fac[i].name}
+                </strong>
+                </div>`)
+
+                
+            // document.write("<div style='margin-bottom: 20px;'>");
+            // document.write("<img src='" + fac[i].image + "' alt='" + fac[i].name + "' style='width:100px;height:100px;'><br>");
+            // document.write("<strong>" + fac[i].name + "</strong>");
+            // document.write("</div>");
+        }
+    </script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+<!--  `"<h1>" Heading "</h1>"`-->

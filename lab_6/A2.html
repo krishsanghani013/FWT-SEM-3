@@ -1,0 +1,53 @@
+<!-- 2. Demonstrate different array functions like push, pop, shift, unshift, splice, sort etc… (A) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        var arr = [1, 2, 3, 4, 5];
+
+        document.write("<h1>Original Array:</h1>");
+        document.write("<p>" + arr + "</p>");
+
+        // Push
+        arr.push(6);
+        document.write("<h2>After Push (6):</h2>");
+        document.write("<p>" + arr + "</p>");
+
+        // Pop
+        arr.pop();
+        document.write("<h2>After Pop:</h2>");
+        document.write("<p>" + arr + "</p>");
+
+        // Shift
+        arr.shift();
+        document.write("<h2>After Shift:</h2>");
+        document.write("<p>" + arr + "</p>");
+
+        // Unshift
+        arr.unshift(0);
+        document.write("<h2>After Unshift (0):</h2>");
+        document.write("<p>" + arr + "</p>");
+
+        // Splice
+        arr.splice(2, 1, 10);
+        document.write("<h2>After Splice (replace index 2 with 10):</h2>");
+        document.write("<p>" + arr + "</p>");
+
+        // Sort
+        arr.sort();
+        document.write("<h2>After Sort:</h2>");
+        document.write("<p>" + arr + "</p>"); 
+
+        arr.reverse;
+        
+    </script>
+</body>
+
+</html>

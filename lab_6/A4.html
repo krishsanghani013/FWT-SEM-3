@@ -1,0 +1,37 @@
+<!-- 4. WAP to display products stored in array. (B) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        var products = [
+            { name: "Product 1", price: 10.99 },
+            { name: "Product 2", price: 19.99 },
+            { name: "Product 3", price: 5.99 }
+        ];
+
+        document.write("<h1>List of Products:</h1>");
+        document.write("<ul>");
+
+        for (var i = 0; i < products.length; i++) {
+            // document.write("<li>");
+            // document.write("<strong>Name:</strong> " + products[i].name + "<br>");
+            // document.write("<strong>Price:</strong> $" + products[i].price.toFixed(2) + "<br>");
+            // document.write("</li>");
+            document.write(`<div style='margin-bottom: 20px;'>
+                <strong>Name:</strong> ${products[i].name}<br>
+                <strong>Price:</strong> $${products[i].price.toFixed(2)}<br>
+                </div>`);
+        }
+
+        document.write("</ul>");
+    </script>
+</body>
+
+</html>
