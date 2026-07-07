@@ -1,0 +1,77 @@
+<!-- 4. WAP to recognize which form event is ƒired. (B) -->
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Form Events</title>
+
+    <style>
+        body {
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        input {
+            width: 250px;
+            padding: 8px;
+            margin: 10px;
+        }
+
+        button {
+            padding: 8px 15px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Form Events Demo</h2>
+
+    <form id="eventForm">
+
+        <input type="text" id="nameInput" placeholder="Enter Name">
+
+        <br>
+
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+
+    </form>
+
+    <p id="result">Event: None</p>
+
+    <script>
+
+        function show(event) {
+            document.getElementById("result").innerHTML = "Event: " + event;
+        }
+
+        function submitForm(event) {
+            event.preventDefault();
+            show("Submit");
+        }
+
+        let eventForm = document.getElementById("eventForm");
+        let nameInput = document.getElementById("nameInput");
+
+        eventForm.addEventListener("submit", submitForm);
+
+        eventForm.addEventListener("reset", function () {
+            show("Reset");
+        });
+
+        nameInput.addEventListener("focus", function () {
+            show("Focus");
+        });
+
+    </script>
+
+</body>
+
+</html>

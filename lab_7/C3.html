@@ -1,0 +1,172 @@
+<!-- 3. WAP to create a scientiƒc graphical calculator using HTML and JavaScript. (C) -->
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Scientific Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+
+        .calculator {
+            width: 340px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        #display {
+            width: 100%;
+            height: 40px;
+            margin-bottom: 15px;
+            font-size: 20px;
+            text-align: right;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 70px;
+            height: 45px;
+            margin: 3px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <h2>Scientific Calculator</h2>
+
+        <input type="text" id="display" readonly>
+
+        <!-- Row 1 -->
+        <button onclick="addValue('7')">7</button>
+        <button onclick="addValue('8')">8</button>
+        <button onclick="addValue('9')">9</button>
+        <button onclick="addValue('/')">/</button><br>
+
+        <!-- Row 2 -->
+        <button onclick="addValue('4')">4</button>
+        <button onclick="addValue('5')">5</button>
+        <button onclick="addValue('6')">6</button>
+        <button onclick="addValue('*')">*</button><br>
+
+        <!-- Row 3 -->
+        <button onclick="addValue('1')">1</button>
+        <button onclick="addValue('2')">2</button>
+        <button onclick="addValue('3')">3</button>
+        <button onclick="addValue('-')">-</button><br>
+
+        <!-- Row 4 -->
+        <button onclick="addValue('0')">0</button>
+        <button onclick="addValue('.')">.</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="addValue('+')">+</button><br>
+
+        <!-- Scientific Buttons -->
+        <button onclick="square()">x²</button>
+        <button onclick="squareRoot()">√</button>
+        <button onclick="sine()">sin</button>
+        <button onclick="cosine()">cos</button><br>
+
+        <button onclick="tangent()">tan</button>
+        <button onclick="logValue()">log</button>
+        <button onclick="power()">xʸ</button>
+        <button onclick="clearDisplay()">C</button>
+
+    </div>
+
+    <script>
+
+        function addValue(value) {
+            document.getElementById("display").value += value;
+        }
+
+        function calculate() {
+            let exp = document.getElementById("display").value;
+
+            try {
+                document.getElementById("display").value = eval(exp);
+            }
+            catch {
+                document.getElementById("display").value = "Error";
+            }
+        }
+
+        function square() {
+            let x = Number(document.getElementById("display").value);
+            document.getElementById("display").value = x * x;
+        }
+
+        function squareRoot() {
+            let x = Number(document.getElementById("display").value);
+            document.getElementById("display").value = Math.sqrt(x);
+        }
+
+        function sine() {
+            let x = Number(document.getElementById("display").value);
+            document.getElementById("display").value = Math.sin(x);
+        }
+
+        function cosine() {
+            let x = Number(document.getElementById("display").value);
+            document.getElementById("display").value = Math.cos(x);
+        }
+
+        function tangent() {
+            let x = Number(document.getElementById("display").value);
+            document.getElementById("display").value = Math.tan(x);
+        }
+
+        function logValue() {
+            let x = Number(document.getElementById("display").value);
+            document.getElementById("display").value = Math.log10(x);
+        }
+
+        function power() {
+            let base = Number(document.getElementById("display").value);
+            let exponent = prompt("Enter Power:");
+            document.getElementById("display").value = Math.pow(base, exponent);
+        }
+
+        function clearDisplay() {
+            document.getElementById("display").value = "";
+        }
+
+        // Keyboard Support
+        document.onkeydown = function (event) {
+            let key = event.key;
+
+            if ((key >= '0' && key <= '9') || key == '+' || key == '-' || key == '*' || key == '/' || key == '.') {
+                addValue(key);
+            }
+            else if (key == "Enter") {
+                calculate();
+            }
+            else if (key == "Backspace") {
+                let display = document.getElementById("display");
+                display.value = display.value.slice(0, -1);
+            }
+            else if (key == "Escape") {
+                clearDisplay();
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>

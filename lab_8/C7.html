@@ -1,0 +1,114 @@
+<!-- 7. WAP to perform CRUD operation on Array using HTML and JavaScript. (C) -->
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CRUD Operations on Array</title>
+
+    <style>
+        
+        .main {
+            width: 400px;
+            margin: 30px auto;
+            border: 1px solid black;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="main">
+
+
+        Enter Value:
+        <input type="text" id="value">
+
+        Enter Index:
+        <input type="number" id="index">
+
+        <button id="createBtn">Create</button>
+        <button id="readBtn">Read</button>
+        <button id="updateBtn">Update</button>
+        <button id="deleteBtn">Delete</button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        let arr = [];
+
+        function create() {
+            let value = document.getElementById("value").value;
+
+            arr.push(value);
+
+            read();
+        }
+
+        function read() {
+            document.getElementById("result").innerHTML =
+                "<b>Array:</b> " + arr.join(", ");
+        }
+
+        function update() {
+            let value = document.getElementById("value").value;
+            let index = document.getElementById("index").value;
+
+            if (index >= 0 && index < arr.length) {
+                arr[index] = value;
+            }
+            else {
+                alert("Invalid Index");
+            }
+
+            read();
+        }
+
+        function remove() {
+            let index = document.getElementById("index").value;
+
+            if (index >= 0 && index < arr.length) {
+                arr.splice(index, 1);
+            }
+            else {
+                alert("Invalid Index");
+            }
+
+            read();
+        }
+
+        document.getElementById("createBtn").addEventListener("click", create);
+        document.getElementById("readBtn").addEventListener("click", read);
+        document.getElementById("updateBtn").addEventListener("click", update);
+        document.getElementById("deleteBtn").addEventListener("click", remove);
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mouse Events</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            text-align:center;
+            margin-top:80px;
+        }
+
+        #box{
+            width:300px;
+            height:180px;
+            border:2px solid black;
+            margin:auto;
+            line-height:180px;
+        }
+
+        #result{
+            margin-top:20px;
+            font-size:18px;
+            font-weight:bold;   
+        }
+    </style>
+</head>
+<body>
+
+
+<div id="box">
+    do something here with mouse
+</div>
+
+<p id="result">Event: None</p>
+
+<script>
+
+function show(event)
+{
+    document.getElementById("result").innerHTML = "Event: " + event;
+}
+
+function rightClick(event)
+{
+    event.preventDefault();
+    show("Right Click");
+}
+
+let box = document.getElementById("box");
+
+box.addEventListener("click", function() {
+    show("Left Click");
+});
+
+box.addEventListener("contextmenu", rightClick);
+
+box.addEventListener("dblclick", function() {
+    show("Double Click");
+});
+
+box.addEventListener("mouseover", function() {
+    show("Mouse Over");
+});
+
+box.addEventListener("mouseout", function() {
+    show("Mouse Out");
+});
+</script>
+
+</body>
+</html>

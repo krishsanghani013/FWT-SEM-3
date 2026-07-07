@@ -1,0 +1,42 @@
+<!-- 5. WAP to demonstrate change in properties of HTML element using JavaScript. (A) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #myImg {
+            position: absolute;
+            left: 100px;
+            top: 100px;
+        }
+
+        #result {
+            font-size: 100px;
+        }
+    </style>
+</head>
+
+<body>
+    <span id="result">0</span>
+    <img onclick="changeImage()" src="../docs/Bhavy.jpeg" width="100px" id="myImg" />
+
+    <script>
+        function changeImage() {
+            img = document.getElementById("myImg");
+            result = document.getElementById("result");
+
+            result.innerHTML = parseInt(result.innerHTML) + 1;
+
+            leftpos = Math.floor(Math.random() * (screen.width - 500));
+            toppos = Math.floor(Math.random() * (screen.height - 500));
+
+            img.style.left = leftpos + "px";
+            img.style.top = toppos + "px"
+        }
+    </script>
+</body>
+
+</html>

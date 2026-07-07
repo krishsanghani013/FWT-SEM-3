@@ -1,0 +1,90 @@
+<!-- 2. WAP to create a static login page using HTML and JavaScript. (B) -->
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Static Login Page</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+
+        .container {
+            width: 300px;
+            margin: 100px auto;
+            padding: 20px;
+            background: white;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Login</h2>
+
+        <label>Username</label>
+        <input type="text" id="username">
+
+        <label>Password</label>
+        <input type="password" id="password">
+
+        <button onclick="login()">Login</button>
+
+        <p id="message"></p>
+
+    </div>
+
+    <script>
+
+        function login() {
+            let username = document.getElementById("username").value;
+            let password = document.getElementById("password").value;
+
+            let message = document.getElementById("message");
+
+            // Static Username and Password
+            if (username == "admin" && password == "admin123") {
+                message.style.color = "green";
+                message.innerHTML = "Login Successful!";
+            }
+            else {
+                message.style.color = "red";
+                message.innerHTML = "Invalid Username or Password!";
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,81 @@
+<!-- 8. Write a JavaScript that handles following mouse events. Add necessary elements. (B)
+If the mouse is over the heading should turn yellow and if the mouse goes out of the heading it should turn black.
+If button named “Find Time” is clicked show time and date information.
+If button named “red” is clicked, background should change to red and If button named “green” is clicked, background should change to green. -->
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Mouse Events Demo</title>
+
+    <style>
+        body {
+            text-align: center;
+        }
+
+        button {
+            margin: 5px;
+        }
+
+        #time {
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2 id="heading">
+        JS Mouse Events
+    </h2>
+
+    <button id="timeBtn">Find Time</button>
+    <button id="redBtn">Red</button>
+    <button id="greenBtn">Green</button>
+    <button id="normalBtn">Normal</button>
+
+
+    <p id="time"></p>
+
+    <script>
+
+
+
+        let heading = document.getElementById("heading");
+
+        heading.addEventListener("mouseover", yellow);
+        heading.addEventListener("mouseout", black);
+        document.getElementById("timeBtn").addEventListener("click", findTime);
+        document.getElementById("redBtn").addEventListener("click", redColor);
+        document.getElementById("greenBtn").addEventListener("click", greenColor);
+        document.getElementById("normalBtn").addEventListener("click", normalColor);
+
+        function yellow() {
+            document.getElementById("heading").style.color = "yellow";
+        }
+
+        function black() {
+            document.getElementById("heading").style.color = "black";
+        }
+
+        function normalColor() {
+            document.body.style.backgroundColor = "white";
+        }
+
+        function findTime() {
+            let d = new Date();
+            document.getElementById("time").innerHTML = d;
+        }
+
+        function redColor() {
+            document.body.style.backgroundColor = "red";
+        }
+
+        function greenColor() {
+            document.body.style.backgroundColor = "green";
+        }
+    </script>
+
+</body>
+
+</html>

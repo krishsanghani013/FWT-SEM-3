@@ -1,0 +1,58 @@
+<!-- 3. WAP to recognize which keyboard event is fired. (B) -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Keyboard Events</title>
+
+    <style>
+        body{
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        input{
+            width: 300px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        #result{
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<input type="text"
+       placeholder="Type here..."
+       id="keyboardInput">
+
+<p id="result">Event: None</p>
+
+<script>
+
+function show(event)
+{
+    document.getElementById("result").innerHTML = "Event: " + event;
+}
+
+let keyboardInput = document.getElementById("keyboardInput");
+
+keyboardInput.addEventListener("keydown", function() {
+    show("Key Down");
+});
+
+keyboardInput.addEventListener("keypress", function() {
+    show("Key Press");
+});
+
+keyboardInput.addEventListener("keyup", function() {
+    show("Key Up");
+});
+
+</script>
+
+</body>
+</html>

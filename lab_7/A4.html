@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Validation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+
+        .container {
+            width: 400px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: royalblue;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: dodgerblue;
+        }
+
+        #result {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>User Registration Form</h2>
+
+    Username:
+    <input type="text" id="username">
+
+    Password:
+    <input type="password" id="password">
+
+    Repeat Password:
+    <input type="password" id="repassword">
+
+    Date of Birth:
+    <input type="date" id="dob">
+
+    Age:
+    <input type="text" id="age" readonly>
+
+    Enrollment Number:
+    <input type="text" id="enrollment">
+
+    Email:
+    <input type="text" id="email">
+
+    <button onclick="validateForm()">Submit</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+function validateForm() {
+
+    let errors = [];
+
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+    let repassword = document.getElementById("repassword").value;
+    let dob = document.getElementById("dob").value;
+    let enrollment = document.getElementById("enrollment").value;
+    let email = document.getElementById("email").value;
+
+    // Username Validation
+    if (username.length < 8) {
+        errors.push("Username must be at least 8 characters.");
+    }
+
+    // Password Validation
+    let passwordPattern = /^(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z0-9!@#$%^&*]{8,12}$/;
+
+    if (!passwordPattern.test(password)) {
+        errors.push("Password must contain at least 1 digit, 1 special character and be 8-12 characters long.");
+    }
+
+    // Repeat Password Validation
+    if (password != repassword) {
+        errors.push("Password and Repeat Password do not match.");
+    }
+
+    // Age Validation
+    if (dob == "") {
+
+        errors.push("Please select Date of Birth.");
+
+    } else {
+
+        let birthDate = new Date(dob);
+        let today = new Date();
+
+        let age = today.getFullYear() - birthDate.getFullYear();
+
+        let month = today.getMonth() - birthDate.getMonth();
+
+        if (month < 0 || (month == 0 && today.getDate() < birthDate.getDate())) {
+            age--;
+        }
+
+        document.getElementById("age").value = age;
+
+        if (age <= 18) {
+            errors.push("Age must be greater than 18.");
+        }
+    }
+
+    // Enrollment Validation
+    let enrollmentPattern = /^\d{11}$/;
+
+    if (!enrollmentPattern.test(enrollment)) {
+        errors.push("Enrollment number must contain exactly 11 digits.");
+    }
+
+    // Email Validation
+    let emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+    if (!emailPattern.test(email)) {
+        errors.push("Invalid Email Address.");
+    }
+
+    // Display Result
+    let result = document.getElementById("result");
+
+    if (errors.length == 0) {
+
+        result.style.color = "green";
+        result.innerHTML = "<h3>Form Submitted Successfully.</h3>";
+
+    } else {
+
+        result.style.color = "red";
+
+        let output = "<h3>Please fix the following errors:</h3><ul>";
+
+        for (let i = 0; i < errors.length; i++) {
+            output += "<li>" + errors[i] + "</li>";
+        }
+
+        output += "</ul>";
+
+        result.innerHTML = output;
+    }
+}
+
+</script>
+
+</body>
+</html>

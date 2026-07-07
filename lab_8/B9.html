@@ -1,0 +1,46 @@
+<!-- 9. Write a JavaScript that handles following mouse events. Add necessary elements. (B)
+JavaScript gives the key code for the key pressed.
+If the key pressed is “a”,”e”,”i”,”o”,”u”, the script should announce that vowel is pressed.
+When the key is released background should change to blue. -->
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Keyboard Events</title>
+
+    <style>
+        body {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <input type="text" id="txt" placeholder="Enter One Letter">
+
+    <script>
+
+        function checkKey() {
+            let key = document.getElementById("txt").value.toLowerCase();
+
+            if (key.length > 1) {
+                alert("Please enter only one letter.");
+                document.getElementById("txt").value = "";
+                return;
+            }
+
+            if (key == "a" || key == "e" || key == "i" || key == "o" || key == "u") {
+                alert("Vowel is Pressed.");
+            }
+
+            document.body.style.backgroundColor = "lightblue";
+        }
+
+        document.getElementById("txt").addEventListener("keyup", checkKey);
+
+    </script>
+
+</body>
+
+</html>
+
