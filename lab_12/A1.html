@@ -1,0 +1,25 @@
+<!-- 1. write a jQuery program to hide element with id "myEle" when clicked on a button (A) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body>
+    <button id="hideBtn">Hide Element</button>
+    <p id="myEle">This is the element to hide.</p>
+
+    <script>
+        $(document).ready(function () {
+            $("#hideBtn").click(function () {
+                $("#myEle").hide();
+            });
+        });
+    </script>
+</body>
+
+</html>

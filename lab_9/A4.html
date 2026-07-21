@@ -1,0 +1,29 @@
+<!-- 4. Demonstrate the spread operator. (A) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        arr1 = [10, 20, 30];
+        arr2 = [...arr1, 40, 50];
+
+        console.log("Original Array:", arr1);
+        console.log("New Array:", arr2);
+
+        // function 
+        function add(a, b, c) {
+            return a + b + c;
+        }
+
+        numbers = [5, 10, 15];
+        console.log("Sum =", add(...numbers));
+    </script>
+</body>
+
+</html>
