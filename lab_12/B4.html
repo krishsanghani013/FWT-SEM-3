@@ -1,0 +1,27 @@
+<!-- 4. write a jQUery program to get content of textbox and set to paragraph with "data" class. (B) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" id="myTextbox" placeholder="Enter some text">
+    <br><br>
+    <p class="data">Content will be displayed here.</p>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#myTextbox").on("input", function () {
+                var text = $(this).val();
+                $(".data").text(text);
+            });
+        });
+    </script>
+</body>
+
+</html>

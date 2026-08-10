@@ -1,0 +1,30 @@
+<!-- 14. write a jQuery program to set background of an input element to red when in focus and back to white when not in focus. (A) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" id="myInput" placeholder="Click me...">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#myInput").focus(function () {
+                $(this).css("background-color", "red");
+            });
+
+            $("#myInput").blur(function () {
+                $(this).css("background-color", "white");
+            });
+        });
+    </script>
+</body>
+
+</html>
+</body>
+
+</html>

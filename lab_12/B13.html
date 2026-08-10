@@ -1,0 +1,32 @@
+<!-- 13. write a jQuery program to hide an element which was clicked (B). -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="clickable-element">
+        <p>Element 1</p>
+    </div>
+    <div class="clickable-element">
+        <p>Element 2</p>
+    </div>
+    <div class="clickable-element">
+        <p>Element 3</p>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $(".clickable-element").click(function () {
+                $(this).hide();
+            });
+        });
+    </script>
+</body>
+
+</html>

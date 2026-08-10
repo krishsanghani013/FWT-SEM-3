@@ -1,0 +1,144 @@
+<!-- Perform CRUD operation on a static array with FirstName, LastName, Age, Semester, RollNumber, ImagePath etc.. Fields using jQuery  -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        form {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input {
+            margin: 5px;
+            padding: 10px;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Student Management</h1>
+    <form id="studentForm">
+        <input type="text" id="firstName" placeholder="First Name" required>
+        <input type="text" id="lastName" placeholder="Last Name" required>
+        <input type="number" id="age" placeholder="Age" required>
+        <input type="text" id="semester" placeholder="Semester" required>
+        <input type="text" id="rollNumber" placeholder="Roll Number" required>
+        <input type="text" id="imagePath" placeholder="Image Path">
+        <button type="submit">Add Student</button>
+    </form>
+    <table id="studentTable" border="1">
+        <thead>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Age</th>
+                <th>Semester</th>
+                <th>Roll Number</th>
+                <th>Image</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <!-- Student records will be added here -->
+        </tbody>
+    </table>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            let students = [];
+
+            function renderTable() {
+                const tbody = $("#studentTable tbody");
+                tbody.empty();
+                students.forEach((student, index) => {
+                    const row = `<tr>
+                        <td>${student.firstName}</td>
+                        <td>${student.lastName}</td>
+                        <td>${student.age}</td>
+                        <td>${student.semester}</td>
+                        <td>${student.rollNumber}</td>
+                        <td><img src="${student.imagePath}" alt="Image" width="50"></td>
+                        <td>
+                            <button class="edit" data-index="${index}">Edit</button>
+                            <button class="delete" data-index="${index}">Delete</button>
+                        </td>
+                    </tr>`;
+                    tbody.append(row);
+                });
+            }
+
+            $("#studentForm").submit(function (e) {
+                e.preventDefault();
+                const student = {
+                    firstName: $("#firstName").val(),
+                    lastName: $("#lastName").val(),
+                    age: $("#age").val(),
+                    semester: $("#semester").val(),
+                    rollNumber: $("#rollNumber").val(),
+                    imagePath: $("#imagePath").val()
+                };
+                students.push(student);
+                renderTable();
+                this.reset();
+            });
+
+            $(document).on("click", ".delete", function () {
+                const index = $(this).data("index");
+                students.splice(index, 1);
+                renderTable();
+            });
+
+            $(document).on("click", ".edit", function () {
+                const index = $(this).data("index");
+                const student = students[index];
+                $("#firstName").val(student.firstName);
+                $("#lastName").val(student.lastName);
+                $("#age").val(student.age);
+                $("#semester").val(student.semester);
+                $("#rollNumber").val(student.rollNumber);
+                $("#imagePath").val(student.imagePath);
+
+                students.splice(index, 1);
+            });
+        });
+    </script>
+</body>
+
+</html>

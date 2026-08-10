@@ -1,0 +1,36 @@
+<!-- 2. write a jQuery to slideup, slidedown and slidetoggle image. (A) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button id="slideUpBtn">Slide Up</button>
+    <button id="slideDownBtn">Slide Down</button>
+    <button id="slideToggleBtn">Slide Toggle</button>
+    <br><br>
+    <img id="myImage" src="../img/Bhavy.jpeg" height="200" width="200">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#slideUpBtn").click(function () {
+                $("#myImage").slideUp();
+            });
+
+            $("#slideDownBtn").click(function () {
+                $("#myImage").slideDown();
+            });
+
+            $("#slideToggleBtn").click(function () {
+                $("#myImage").slideToggle();
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+<!-- 3. write a jQuery program to set content of h1 to "Hello World" when use click on button. (A) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1 id="myH1">org</h1>
+    <button id="myButton">Click</button>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#myButton").click(function () {
+                $("#myH1").text("Hello");
+            });
+        });
+    </script>
+</body>
+
+</html>

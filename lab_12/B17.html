@@ -1,0 +1,31 @@
+<!-- 17. write a jQuery program to validate the darshan enrollment no when user leave the textbox (blur). (B) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" id="enrollmentNo" placeholder="Enter Enrollment No">
+    <p id="validationMessage"></p>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#enrollmentNo").blur(function () {
+                var enrollmentNo = $(this).val();
+                var isValid = /^[A-Za-z]{3}\d{3}$/.test(enrollmentNo);
+                if (isValid) {
+                    $("#validationMessage").text("Valid Enrollment No").css("color", "green");
+                } else {
+                    $("#validationMessage").text("Invalid Enrollment No").css("color", "red");
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

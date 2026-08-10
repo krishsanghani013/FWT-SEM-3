@@ -1,0 +1,29 @@
+<!-- 8. write a jQuery to hide all siblings when clicked on a button. (A) -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <p>Paragraph 1</p>
+        <p>Paragraph 2</p>
+        <p>Paragraph 3</p>
+        <button id="hideSiblingsBtn">Hide Siblings</button>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $("#hideSiblingsBtn").click(function () {
+                $(this).siblings().hide();
+            });
+        });
+    </script>
+</body>
+
+</html>
