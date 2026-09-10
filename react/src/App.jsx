@@ -20,6 +20,10 @@ import Layout21 from "./lab_21/Layout";
 import UseState from "./lab_21/useState";
 import UseEffect from "./lab_21/useEffect";
 import A1 from "./lab_22/A1";
+import Layout23 from "./lab_23/Layout";
+import Lab23A1 from "./lab_23/A1";
+import Lab23B2 from "./lab_23/B2";
+// import Lab23C3 from "./lab_23/c3";
 
 const Lab14 = () => (
   <main>
@@ -32,7 +36,7 @@ const LabNavigation = () => (
   <main style={{ padding: "24px" }}>
     <h1>React Labs</h1>
     <nav style={{ display: "grid", gap: "8px", maxWidth: "240px" }}>
-      {Array.from({ length: 9 }, (_, index) => {
+      {Array.from({ length: 10 }, (_, index) => {
         const labNumber = index + 14;
         return (
           <Link key={labNumber} to={`/lab_${labNumber}`}>
@@ -85,6 +89,14 @@ const App = () => {
             <Route path="use-effect" element={<UseEffect />} />
           </Route>
           <Route path="/lab_22" element={<A1 />} />
+          <Route path="/lab_23" element={<Layout23 />}>
+            <Route index element={<Navigate to="a1" replace />} />
+            <Route path="a1" element={<Lab23A1 />} />
+            <Route path="b2" element={<Lab23B2 />} />
+            {/* <Route path="b1" element={<Lab23B2 />} /> */}
+            {/* <Route path="c3" element={<Lab23C3 />} /> */}
+            {/* <Route path="c1" element={<Lab23C3 />} /> */}
+          </Route>
         </Routes>
       </BrowserRouter>
     </>
