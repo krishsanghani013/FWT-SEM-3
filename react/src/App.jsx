@@ -24,6 +24,9 @@ import Layout23 from "./lab_23/Layout";
 import Lab23A1 from "./lab_23/A1";
 import Lab23B2 from "./lab_23/B2";
 // import Lab23C3 from "./lab_23/c3";
+import Layout24 from "./lab_24/Layout";
+import Lab24A1 from "./lab_24/A1";
+import Lab24B2 from "./lab_24/B2";
 
 const Lab14 = () => (
   <main>
@@ -36,7 +39,7 @@ const LabNavigation = () => (
   <main style={{ padding: "24px" }}>
     <h1>React Labs</h1>
     <nav style={{ display: "grid", gap: "8px", maxWidth: "240px" }}>
-      {Array.from({ length: 10 }, (_, index) => {
+      {Array.from({ length: 11 }, (_, index) => {
         const labNumber = index + 14;
         return (
           <Link key={labNumber} to={`/lab_${labNumber}`}>
@@ -96,6 +99,11 @@ const App = () => {
             {/* <Route path="b1" element={<Lab23B2 />} /> */}
             {/* <Route path="c3" element={<Lab23C3 />} /> */}
             {/* <Route path="c1" element={<Lab23C3 />} /> */}
+          </Route>
+          <Route path="/lab_24" element={<Layout24 />}>
+            <Route index element={<Navigate to="a1" replace />} />
+            <Route path="a1" element={<Lab24A1 />} />
+            <Route path="b2" element={<Lab24B2 />} />
           </Route>
         </Routes>
       </BrowserRouter>
